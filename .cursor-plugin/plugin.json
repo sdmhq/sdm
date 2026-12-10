@@ -1,0 +1,15 @@
+{
+  "name": "sdm",
+  "displayName": "SDM — Social Digital Marketer",
+  "version": "0.4.0",
+  "description": "SDM (Social Digital Marketer): draft, review, schedule and publish social posts from Cursor. Nothing is published without your approval.",
+  "author": { "name": "Phronesis AI Lab", "email": "hello@socialdigitalmarketer.com" },
+  "publisher": "Phronesis AI Lab",
+  "homepage": "https://socialdigitalmarketer.com",
+  "repository": "https://github.com/sdmhq/sdm",
+  "license": "MIT",
+  "category": "marketing",
+  "keywords": ["sdm", "social-digital-marketer", "social-media", "social-media-scheduling", "content-marketing", "mcp"],
+  "skills": "skills/*/SKILL.md",
+  "mcpServers": "mcp.json"
+}

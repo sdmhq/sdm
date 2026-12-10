@@ -1,0 +1,57 @@
+{
+  "name": "@sdmhq/sdk",
+  "version": "0.4.0",
+  "description": "SDM (Social Digital Marketer) TypeScript SDK — a typed client for the SDM social media API",
+  "keywords": [
+    "sdm",
+    "social-digital-marketer",
+    "sdk",
+    "api",
+    "social-media",
+    "social-media-scheduler",
+    "typescript",
+    "content-marketing"
+  ],
+  "homepage": "https://socialdigitalmarketer.com",
+  "bugs": {
+    "url": "https://github.com/sdmhq/sdm/issues",
+    "email": "hello@socialdigitalmarketer.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdmhq/sdm.git",
+    "directory": "packages/sdk"
+  },
+  "license": "MIT",
+  "author": "Phronesis AI Lab <hello@socialdigitalmarketer.com> (https://socialdigitalmarketer.com)",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test --test-timeout=10000",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

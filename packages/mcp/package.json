@@ -1,0 +1,66 @@
+{
+  "name": "@sdmhq/mcp",
+  "version": "0.4.0",
+  "description": "SDM (Social Digital Marketer) MCP server — let Claude, ChatGPT, Cursor and other AI assistants draft, schedule and publish social posts, always after your approval",
+  "keywords": [
+    "sdm",
+    "social-digital-marketer",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "social-media",
+    "social-media-scheduler",
+    "ai-agents",
+    "claude",
+    "content-marketing"
+  ],
+  "homepage": "https://socialdigitalmarketer.com",
+  "bugs": {
+    "url": "https://github.com/sdmhq/sdm/issues",
+    "email": "hello@socialdigitalmarketer.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdmhq/sdm.git",
+    "directory": "packages/mcp"
+  },
+  "license": "MIT",
+  "author": "Phronesis AI Lab <hello@socialdigitalmarketer.com> (https://socialdigitalmarketer.com)",
+  "mcpName": "io.github.sdmhq/sdm",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./server": "./dist/server.js",
+    "./http": "./dist/http.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "sdm-mcp": "dist/index.js"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "pretest": "npm run build",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test --test-timeout=10000 test/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "typescript": "^7.0.2"
+  }
+}

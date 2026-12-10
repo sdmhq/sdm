@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdmhq"
+version = "0.4.0"
+description = "SDM (Social Digital Marketer) Python SDK — a typed client for the SDM social media API"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Phronesis AI Lab", email = "hello@socialdigitalmarketer.com" }]
+requires-python = ">=3.9"
+dependencies = ["httpx>=0.24,<1"]
+keywords = ["sdm", "social-digital-marketer", "social-media", "social-media-scheduler", "content-marketing", "api", "sdk"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "mypy>=1.8", "ruff>=0.4", "build>=1.0"]
+
+[project.urls]
+Homepage = "https://socialdigitalmarketer.com"
+Documentation = "https://socialdigitalmarketer.com/developers/"
+Repository = "https://github.com/sdmhq/sdm"
+Issues = "https://github.com/sdmhq/sdm/issues"
+
+[tool.setuptools]
+packages = ["sdm"]
+
+[tool.setuptools.package-data]
+sdm = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["sdm", "tests"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# UP007/UP045 (Optional[X]/Union -> X | None) are left disabled: with
+# `from __future__ import annotations`, that syntax is stored as a string and
+# only breaks at runtime (`TypeError`) if something calls
+# `typing.get_type_hints()` on Python < 3.10 — a real risk given
+# requires-python = ">=3.9". `Optional[X]` has no such gap. UP006/UP035
+# (builtin `list`/`dict` generics) stay enabled: those are real objects since
+# Python 3.9 (PEP 585) and don't have this problem.
+ignore = ["UP007", "UP045"]

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "sdm": {
+      "command": "npx",
+      "args": ["-y", "@sdmhq/mcp@0.4.0"],
+      "env": {
+        "SDM_API_KEY": "${env:SDM_API_KEY}"
+      }
+    }
+  }
+}

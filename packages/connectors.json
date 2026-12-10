@@ -1,0 +1,473 @@
+{
+  "$comment": "ASOS-872: every v1 operation (app/src/app/api/v1/openapi.ts) and how each connector reaches it: the TS SDK method, the Python SDK method, the MCP tool and the CLI command. {\"none\": why} is a deliberate gap; {\"todo\": task} is one still to build. app/tests/connector-parity.test.ts checks this file against openapi.ts and the packages on every CI run, so a new operation needs a row here in the same PR. A new connector adds its own key to every row.",
+  "operations": {
+    "createPack": {
+      "sdk": "createPack",
+      "python": "create_pack",
+      "mcp": "create_pack",
+      "cli": "draft"
+    },
+    "listPacks": {
+      "sdk": "listPacks",
+      "python": "list_packs",
+      "mcp": "list_packs",
+      "cli": "list"
+    },
+    "getPack": {
+      "sdk": "getPack",
+      "python": "get_pack",
+      "mcp": "get_pack",
+      "cli": "status"
+    },
+    "listWorkspaces": {
+      "sdk": "listWorkspaces",
+      "python": "list_workspaces",
+      "mcp": "list_workspaces",
+      "cli": "workspaces list"
+    },
+    "createWorkspace": {
+      "sdk": "createWorkspace",
+      "python": "create_workspace",
+      "mcp": "create_workspace",
+      "cli": "workspaces create"
+    },
+    "renameWorkspace": {
+      "sdk": "renameWorkspace",
+      "python": "rename_workspace",
+      "mcp": "rename_workspace",
+      "cli": "workspaces rename"
+    },
+    "publishItem": {
+      "sdk": "publishItem",
+      "python": "publish_item",
+      "mcp": "publish_item",
+      "cli": "publish"
+    },
+    "deleteItem": {
+      "sdk": "deleteItem",
+      "python": "delete_item",
+      "mcp": "delete_item",
+      "cli": "delete"
+    },
+    "duplicateItem": {
+      "sdk": "duplicateItem",
+      "python": "duplicate_item",
+      "mcp": "duplicate_item",
+      "cli": "duplicate"
+    },
+    "submitItem": {
+      "sdk": "submitItem",
+      "python": "submit_item",
+      "mcp": "submit_for_review",
+      "cli": "submit"
+    },
+    "approveItem": {
+      "sdk": "approveItem",
+      "python": "approve_item",
+      "mcp": "approve_item",
+      "cli": "approve"
+    },
+    "rejectItem": {
+      "sdk": "rejectItem",
+      "python": "reject_item",
+      "mcp": "reject_item",
+      "cli": "reject"
+    },
+    "listPendingApprovals": {
+      "sdk": "listPendingApprovals",
+      "python": "list_pending_approvals",
+      "mcp": "list_pending_reviews",
+      "cli": "pending"
+    },
+    "getApprovalHistory": {
+      "sdk": "getApprovalHistory",
+      "python": "get_approval_history",
+      "mcp": "get_approval_history",
+      "cli": "history"
+    },
+    "scoreItem": {
+      "sdk": "scoreItem",
+      "python": "score_item",
+      "mcp": "score_item",
+      "cli": "score"
+    },
+    "getItemScore": {
+      "sdk": "getItemScore",
+      "python": "get_item_score",
+      "mcp": "get_item_score",
+      "cli": "score"
+    },
+    "getItemMetrics": {
+      "sdk": "getItemMetrics",
+      "python": "get_item_metrics",
+      "mcp": "get_item_metrics",
+      "cli": "metrics"
+    },
+    "getCapabilities": {
+      "sdk": "getCapabilities",
+      "python": "get_capabilities",
+      "mcp": "list_capabilities",
+      "cli": "capabilities"
+    },
+    "listNews": {
+      "sdk": "listNews",
+      "python": "list_news",
+      "mcp": "whats_new",
+      "cli": "whats-new"
+    },
+    "markNewsSeen": {
+      "sdk": "markNewsSeen",
+      "python": "mark_news_seen",
+      "mcp": "whats_new",
+      "cli": "whats-new"
+    },
+    "listConnections": {
+      "sdk": "listConnections",
+      "python": "list_connections",
+      "mcp": "list_connections",
+      "cli": "connections"
+    },
+    "listCreditHistory": {
+      "sdk": "listCreditHistory",
+      "python": "list_credit_history",
+      "mcp": "get_credit_history",
+      "cli": "credits"
+    },
+    "getCreditBalance": {
+      "sdk": "getCreditBalance",
+      "python": "get_credit_balance",
+      "mcp": "studio_get_balance",
+      "cli": "credits --balance"
+    },
+    "listVoices": {
+      "sdk": "listVoices",
+      "python": "list_voices",
+      "mcp": "list_voices",
+      "cli": "brand"
+    },
+    "search": {
+      "sdk": "search",
+      "python": "search",
+      "mcp": "search",
+      "cli": "search"
+    },
+    "listWebhooks": {
+      "sdk": "listWebhooks",
+      "python": "list_webhooks",
+      "mcp": "list_webhooks",
+      "cli": "webhooks list"
+    },
+    "createWebhook": {
+      "sdk": "createWebhook",
+      "python": "create_webhook",
+      "mcp": "create_webhook",
+      "cli": "webhooks create"
+    },
+    "deleteWebhook": {
+      "sdk": "deleteWebhook",
+      "python": "delete_webhook",
+      "mcp": "delete_webhook",
+      "cli": "webhooks delete"
+    },
+    "packEvents": {
+      "sdk": {
+        "none": "A server-sent event stream: getPack shows a pack's progress."
+      },
+      "python": {
+        "none": "A server-sent event stream: getPack shows a pack's progress."
+      },
+      "mcp": {
+        "none": "A tool call is one request and one reply. get_pack shows a pack's progress."
+      },
+      "cli": "status --follow"
+    },
+    "regenerateItem": {
+      "sdk": "regenerateItem",
+      "python": "regenerate_item",
+      "mcp": "regenerate_item",
+      "cli": "regenerate"
+    },
+    "listSlots": {
+      "sdk": "listSlots",
+      "python": "list_slots",
+      "mcp": "list_slots",
+      "cli": "slots"
+    },
+    "listRssWatches": {
+      "sdk": "listRssWatches",
+      "python": "list_rss_watches",
+      "mcp": "list_rss_watches",
+      "cli": "rss list"
+    },
+    "createRssWatch": {
+      "sdk": "createRssWatch",
+      "python": "create_rss_watch",
+      "mcp": "create_rss_watch",
+      "cli": "rss create"
+    },
+    "deleteRssWatch": {
+      "sdk": "deleteRssWatch",
+      "python": "delete_rss_watch",
+      "mcp": "delete_rss_watch",
+      "cli": "rss delete"
+    },
+    "assistantChat": {
+      "sdk": "assistantChat",
+      "python": "assistant_chat",
+      "mcp": {
+        "none": "The MCP client is itself the assistant."
+      },
+      "cli": "assistant"
+    },
+    "getInsights": {
+      "sdk": "getInsights",
+      "python": "get_insights",
+      "mcp": "get_insights",
+      "cli": "insights"
+    },
+    "listGoals": {
+      "sdk": "listGoals",
+      "python": "list_goals",
+      "mcp": "list_goals",
+      "cli": "goals list"
+    },
+    "createGoal": {
+      "sdk": "createGoal",
+      "python": "create_goal",
+      "mcp": "create_goal",
+      "cli": "goals create"
+    },
+    "listStudioAgents": {
+      "sdk": "listStudioAgents",
+      "python": "list_studio_agents",
+      "mcp": "studio_list_agents",
+      "cli": "studio agents"
+    },
+    "getStudioAgent": {
+      "sdk": "getStudioAgent",
+      "python": "get_studio_agent",
+      "mcp": "studio_get_agent",
+      "cli": "studio agent"
+    },
+    "estimateStudioRun": {
+      "sdk": "estimateStudioRun",
+      "python": "estimate_studio_run",
+      "mcp": "studio_start_run",
+      "cli": "studio estimate"
+    },
+    "getStudioOptions": {
+      "sdk": "getStudioOptions",
+      "python": "get_studio_options",
+      "mcp": "studio_list_options",
+      "cli": "studio options"
+    },
+    "listStudioAvatars": {
+      "sdk": "listStudioAvatars",
+      "python": "list_studio_avatars",
+      "mcp": "studio_list_options",
+      "cli": "studio avatars"
+    },
+    "listStudioBrands": {
+      "sdk": "listStudioBrands",
+      "python": "list_studio_brands",
+      "mcp": "studio_list_options",
+      "cli": "studio brands"
+    },
+    "getStudioSpendLimits": {
+      "sdk": "getStudioSpendLimits",
+      "python": "get_studio_spend_limits",
+      "mcp": "studio_get_balance",
+      "cli": "studio limits"
+    },
+    "getStudioIntakeStatus": {
+      "sdk": "getStudioIntakeStatus",
+      "python": "get_studio_intake_status",
+      "mcp": "studio_plan_brief",
+      "cli": "studio plan"
+    },
+    "createStudioIntake": {
+      "sdk": "createStudioIntake",
+      "python": "create_studio_intake",
+      "mcp": "studio_plan_brief",
+      "cli": "studio plan"
+    },
+    "getStudioIntake": {
+      "sdk": "getStudioIntake",
+      "python": "get_studio_intake",
+      "mcp": "studio_plan_brief",
+      "cli": "studio plan"
+    },
+    "listStudioRuns": {
+      "sdk": "listStudioRuns",
+      "python": "list_studio_runs",
+      "mcp": "studio_list_runs",
+      "cli": "studio runs"
+    },
+    "createStudioRun": {
+      "sdk": "createStudioRun",
+      "python": "create_studio_run",
+      "mcp": "studio_start_run",
+      "cli": "studio run"
+    },
+    "getStudioRun": {
+      "sdk": "getStudioRun",
+      "python": "get_studio_run",
+      "mcp": "studio_get_run",
+      "cli": "studio status"
+    },
+    "studioRunEvents": {
+      "sdk": "studioRunEvents",
+      "python": "studio_run_events",
+      "mcp": "studio_get_run",
+      "cli": "studio watch"
+    },
+    "decideStudioGate": {
+      "sdk": "decideStudioGate",
+      "python": "decide_studio_gate",
+      "mcp": "studio_decide_gate",
+      "cli": "studio gate"
+    },
+    "cancelStudioRun": {
+      "sdk": "cancelStudioRun",
+      "python": "cancel_studio_run",
+      "mcp": "studio_cancel_run",
+      "cli": "studio cancel"
+    },
+    "quoteStudioRetry": {
+      "sdk": "quoteStudioRetry",
+      "python": "quote_studio_retry",
+      "mcp": "studio_retry_run",
+      "cli": "studio retry"
+    },
+    "retryStudioRun": {
+      "sdk": "retryStudioRun",
+      "python": "retry_studio_run",
+      "mcp": "studio_retry_run",
+      "cli": "studio retry"
+    },
+    "planStudioEdit": {
+      "sdk": "planStudioEdit",
+      "python": "plan_studio_edit",
+      "mcp": "studio_plan_edit",
+      "cli": "studio edit"
+    },
+    "quoteStudioEdit": {
+      "sdk": "quoteStudioEdit",
+      "python": "quote_studio_edit",
+      "mcp": "studio_edit_run",
+      "cli": "studio edit"
+    },
+    "editStudioRun": {
+      "sdk": "editStudioRun",
+      "python": "edit_studio_run",
+      "mcp": "studio_edit_run",
+      "cli": "studio edit"
+    },
+    "renderStudioRun": {
+      "sdk": "renderStudioRun",
+      "python": "render_studio_run",
+      "mcp": "studio_render",
+      "cli": "studio render"
+    },
+    "listStudioDubs": {
+      "sdk": "listStudioDubs",
+      "python": "list_studio_dubs",
+      "mcp": "studio_list_dubs",
+      "cli": "studio dubs"
+    },
+    "createStudioDubs": {
+      "sdk": "createStudioDubs",
+      "python": "create_studio_dubs",
+      "mcp": "studio_dub_run",
+      "cli": "studio dub"
+    },
+    "getStudioTimeline": {
+      "sdk": "getStudioTimeline",
+      "python": "get_studio_timeline",
+      "mcp": "studio_get_timeline",
+      "cli": "studio timeline"
+    },
+    "createStudioDrafts": {
+      "sdk": "createStudioDrafts",
+      "python": "create_studio_drafts",
+      "mcp": "studio_create_draft",
+      "cli": "studio draft"
+    },
+    "listStudioGenerations": {
+      "sdk": "listStudioGenerations",
+      "python": "list_studio_generations",
+      "mcp": "studio_list_generations",
+      "cli": "studio generations"
+    },
+    "createStudioGeneration": {
+      "sdk": "createStudioGeneration",
+      "python": "create_studio_generation",
+      "mcp": "studio_generate",
+      "cli": "studio generate"
+    },
+    "quoteStudioGeneration": {
+      "sdk": "quoteStudioGeneration",
+      "python": "quote_studio_generation",
+      "mcp": "studio_generate",
+      "cli": "studio generate"
+    },
+    "getStudioGeneration": {
+      "sdk": "getStudioGeneration",
+      "python": "get_studio_generation",
+      "mcp": "studio_get_generation",
+      "cli": "studio generation"
+    },
+    "getMediaAssetContent": {
+      "sdk": "getMediaAssetContent",
+      "python": "get_media_asset_content",
+      "mcp": "studio_download_asset",
+      "cli": "studio download"
+    },
+    "getMediaAsset": {
+      "sdk": "getMediaAsset",
+      "python": "get_media_asset",
+      "mcp": "studio_get_asset",
+      "cli": "studio asset"
+    },
+    "startMediaUpload": {
+      "sdk": "startMediaUpload",
+      "python": "start_media_upload",
+      "mcp": "studio_upload",
+      "cli": "studio upload"
+    },
+    "abortMediaUpload": {
+      "sdk": "abortMediaUpload",
+      "python": "abort_media_upload",
+      "mcp": "studio_upload",
+      "cli": "studio upload"
+    },
+    "putMediaUploadChunk": {
+      "sdk": "putMediaUploadChunk",
+      "python": "put_media_upload_chunk",
+      "mcp": "studio_upload",
+      "cli": "studio upload"
+    },
+    "signMediaUploadParts": {
+      "sdk": "signMediaUploadParts",
+      "python": "sign_media_upload_parts",
+      "mcp": "studio_upload",
+      "cli": "studio upload"
+    },
+    "completeMediaUpload": {
+      "sdk": "completeMediaUpload",
+      "python": "complete_media_upload",
+      "mcp": "studio_upload",
+      "cli": "studio upload"
+    },
+    "getOpenApiSpec": {
+      "sdk": "getOpenApiSpec",
+      "python": "get_openapi_spec",
+      "mcp": {
+        "none": "For code generators. Read /api/v1/openapi.json directly."
+      },
+      "cli": {
+        "none": "For code generators. Read /api/v1/openapi.json directly."
+      }
+    }
+  }
+}

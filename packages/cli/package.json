@@ -1,0 +1,48 @@
+{
+  "name": "@sdmhq/cli",
+  "version": "0.4.0",
+  "description": "SDM (Social Digital Marketer) CLI — draft, review, schedule and publish social media posts and check insights from the terminal",
+  "keywords": [
+    "sdm",
+    "social-digital-marketer",
+    "cli",
+    "social-media",
+    "social-media-scheduler",
+    "content-marketing",
+    "bluesky",
+    "linkedin",
+    "mastodon"
+  ],
+  "homepage": "https://socialdigitalmarketer.com",
+  "bugs": {
+    "url": "https://github.com/sdmhq/sdm/issues",
+    "email": "hello@socialdigitalmarketer.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdmhq/sdm.git",
+    "directory": "packages/cli"
+  },
+  "license": "MIT",
+  "author": "Phronesis AI Lab <hello@socialdigitalmarketer.com> (https://socialdigitalmarketer.com)",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "sdm": "src/index.js"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=10000",
+    "prepublishOnly": "npm test"
+  }
+}

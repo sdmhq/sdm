@@ -1,0 +1,68 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sdmhq/sdm",
+  "title": "SDM — Social Digital Marketer",
+  "description": "SDM (Social Digital Marketer): draft, schedule and publish social posts, only after your approval",
+  "version": "0.4.0",
+  "websiteUrl": "https://socialdigitalmarketer.com",
+  "repository": {
+    "url": "https://github.com/sdmhq/sdm",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@sdmhq/mcp",
+      "version": "0.4.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "SDM_API_KEY",
+          "description": "Your SDM API key (sdm_live_...), from Settings → API at app.socialdigitalmarketer.com",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "SDM_APPROVE_API_KEY",
+          "description": "Optional approve-only key; approve_item and reject_item use it",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "SDM_API_URL",
+          "description": "Optional. Another SDM instance's address",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "https://app.socialdigitalmarketer.com"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.socialdigitalmarketer.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional: Bearer followed by your SDM API key (sdm_live_...). Without it, the client signs you in with OAuth.",
+          "isRequired": false,
+          "isSecret": true,
+          "value": "Bearer {sdm_api_key}",
+          "variables": {
+            "sdm_api_key": {
+              "description": "Your SDM API key (sdm_live_...), from Settings → API at app.socialdigitalmarketer.com",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# SDM — Social Digital Marketer: how Smithery (smithery.ai) starts the MCP server from npm (stdio).
+# The hosted server needs no file here: https://app.socialdigitalmarketer.com/mcp (streamable HTTP, OAuth sign-in).
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - sdmApiKey
+    properties:
+      sdmApiKey:
+        type: string
+        description: Your SDM API key (sdm_live_...), from Settings → API at app.socialdigitalmarketer.com
+      sdmApproveApiKey:
+        type: string
+        description: Optional approve-only key; approve_item and reject_item use it
+      sdmApiUrl:
+        type: string
+        description: Optional. Another SDM instance's address
+        default: https://app.socialdigitalmarketer.com
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@sdmhq/mcp"],
+      env: Object.assign(
+        { SDM_API_KEY: config.sdmApiKey },
+        config.sdmApproveApiKey ? { SDM_APPROVE_API_KEY: config.sdmApproveApiKey } : {},
+        config.sdmApiUrl ? { SDM_API_URL: config.sdmApiUrl } : {}
+      )
+    })
+  exampleConfig:
+    sdmApiKey: sdm_live_...

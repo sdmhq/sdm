@@ -1,0 +1,10 @@
+{
+  "name": "sdm",
+  "version": "0.4.0",
+  "description": "SDM (Social Digital Marketer): draft, review, schedule and publish social posts from Gemini CLI. Nothing is published without your approval. Sign in to SDM the first time you use it.",
+  "mcpServers": {
+    "sdm": {
+      "httpUrl": "https://app.socialdigitalmarketer.com/mcp"
+    }
+  }
+}
