@@ -12,6 +12,10 @@
   "homepage": "https://socialdigitalmarketer.com",
   "repository": "https://github.com/sdmhq/sdm",
   "license": "MIT",
+  "privacyPolicyUrl": "https://socialdigitalmarketer.com/privacy",
+  "termsOfServiceUrl": "https://socialdigitalmarketer.com/terms",
+  "supportUrl": "https://socialdigitalmarketer.com/contact",
+  "documentationUrl": "https://socialdigitalmarketer.com/docs",
   "keywords": ["social-digital-marketer", "social-media", "social-media-scheduling", "content-marketing", "mcp"],
   "icon": ".claude-plugin/icon.png",
   "mcpServers": "./.mcp.json"
