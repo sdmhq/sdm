@@ -3,6 +3,7 @@
 [![npm @sdmhq/mcp](https://img.shields.io/npm/v/@sdmhq/mcp?label=%40sdmhq%2Fmcp)](https://www.npmjs.com/package/@sdmhq/mcp)
 [![npm @sdmhq/cli](https://img.shields.io/npm/v/@sdmhq/cli?label=%40sdmhq%2Fcli)](https://www.npmjs.com/package/@sdmhq/cli)
 [![PyPI sdmhq](https://img.shields.io/pypi/v/sdmhq?label=sdmhq)](https://pypi.org/project/sdmhq/)
+[![SDM MCP server on Glama](https://glama.ai/mcp/servers/sdmhq/sdm/badges/score.svg)](https://glama.ai/mcp/servers/sdmhq/sdm)
 
 **SDM — [Social Digital Marketer](https://socialdigitalmarketer.com)** is an AI social media manager. This repository
 lets your AI assistant or your own code use it: turn a link or an idea into posts for every channel, send them for

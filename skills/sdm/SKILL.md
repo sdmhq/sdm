@@ -5,6 +5,8 @@ license: MIT
 metadata:
   homepage: https://socialdigitalmarketer.com
   repository: https://github.com/sdmhq/sdm
+  openclaw:
+    primaryEnv: SDM_API_KEY
 ---
 
 # SDM (Social Digital Marketer)
