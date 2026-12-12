@@ -11,7 +11,7 @@ the tools that approve or publish refuse to run unless the person said yes to th
 ## Prerequisites
 
 - Node.js 18 or newer (`node --version`); the server runs with `npx`.
-- An SDM account at https://app.socialdigitalmarketer.com with API access (part of the Enterprise plan).
+- An SDM account at https://app.socialdigitalmarketer.com (API access is on every plan, free accounts included).
 
 ## 1. Get the person's API key
 

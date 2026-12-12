@@ -1,12 +1,10 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "social-digital-marketer",
   "displayName": "SDM (Social Digital Marketer)",
   "version": "0.4.0",
   "description": "SDM (Social Digital Marketer): draft, review, schedule and publish social posts from Claude. Nothing is published without your approval.",
   "author": {
     "name": "Phronesis AI Lab",
-    "email": "hello@socialdigitalmarketer.com",
     "url": "https://socialdigitalmarketer.com"
   },
   "homepage": "https://socialdigitalmarketer.com",
@@ -18,5 +16,10 @@
   "documentationUrl": "https://socialdigitalmarketer.com/docs",
   "keywords": ["social-digital-marketer", "social-media", "social-media-scheduling", "content-marketing", "mcp"],
   "icon": ".claude-plugin/icon.png",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": {
+    "sdm": {
+      "type": "http",
+      "url": "https://app.socialdigitalmarketer.com/mcp?toolset=core"
+    }
+  }
 }

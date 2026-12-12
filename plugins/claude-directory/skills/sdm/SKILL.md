@@ -2,9 +2,6 @@
 name: sdm
 description: Use SDM (Social Digital Marketer) to manage social media — turn a link, video or idea into posts for each channel (X, LinkedIn, Instagram, Bluesky and more), send them for review, approve, schedule or publish them, and read their results. Use when the user asks to draft, plan, schedule, publish or analyse social posts, or mentions SDM or Social Digital Marketer. Nothing is published without the user's approval.
 license: MIT
-metadata:
-  homepage: https://socialdigitalmarketer.com
-  repository: https://github.com/sdmhq/sdm
 ---
 
 # SDM (Social Digital Marketer)
@@ -73,5 +70,3 @@ can do something.
   in the app.
 - `409` on publish: the post isn't approved, or changed since it was approved. Go back to review.
 - `AI_DISABLED`: AI generation is off for this workspace; offer `source_type: "manual"` instead.
-
-More: https://socialdigitalmarketer.com and https://github.com/sdmhq/sdm.

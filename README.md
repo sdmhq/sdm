@@ -33,7 +33,7 @@ rather than typing it into commands:
 export SDM_API_KEY=sdm_live_...   # or put it in your shell profile or a secrets manager
 ```
 
-API access is part of the Enterprise plan. Approving needs a second, approve-only key (Settings → API, only the
+API access is on every plan, free accounts included. Approving needs a second, approve-only key (Settings → API, only the
 `approve` scope ticked); give it to the MCP server as `SDM_APPROVE_API_KEY`, or use it with `sdm approve`.
 
 ## 2. Add SDM to your AI assistant

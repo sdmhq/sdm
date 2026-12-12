@@ -9,17 +9,15 @@ yes to that exact action in the conversation.
 
 ## What it contains
 
-- The hosted SDM MCP server at `https://app.socialdigitalmarketer.com/mcp?toolset=core`: SDM's core tools (drafts,
-  review, approval, scheduling, publishing, insights). When you first use it, Claude opens a sign-in page: you sign in
-  to SDM, choose the workspace and what Claude may do. No key is stored on your computer.
+- SDM's hosted MCP server with its core tools (drafts, review, approval, scheduling, publishing, insights). When you
+  first use it, Claude opens a sign-in page: you sign in to SDM, choose the workspace and what Claude may do. Nothing
+  secret is stored on your computer.
 - The `sdm` skill, which teaches Claude how to use the tools and when to ask you first.
 
 ## Requirements
 
-An SDM account at https://app.socialdigitalmarketer.com with at least one connected channel.
+An SDM account with at least one connected channel.
 
 ## More
 
-- Website: https://socialdigitalmarketer.com
-- Source, other clients, the CLI and the SDKs: https://github.com/sdmhq/sdm
-- Security: security@socialdigitalmarketer.com
+The plugin's homepage, privacy policy, terms, support and documentation links are on its directory listing.
